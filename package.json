@@ -1,31 +1,43 @@
 {
-  "name": "portifolio",
-  "version": "0.1.0",
+  "name": "pedrohaubert-portfolio",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "vite",
+    "build": "vite build",
+    "build:react-dom": "VITE_RENDERER=react-dom vite build",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "lint": "biome lint .",
+    "fmt": "biome format --write .",
+    "fmt:check": "biome format .",
+    "test": "bun test",
+    "budget": "bun run scripts/check-budget.ts",
+    "ci": "bun run lint && bun run fmt:check && bun run check && bun test && bun run build && bun run budget",
+    "deploy": "bun run build && wrangler deploy",
+    "cf:dev": "bun run build && wrangler dev"
   },
   "dependencies": {
-    "gray-matter": "^4.0.3",
-    "next": "16.4.3",
-    "next-mdx-remote": "^6.0.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "reading-time": "^1.5.0"
+    "@tanstack/react-router": "1.170.46",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "^4",
-    "@types/mdx": "^2.0.14",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.3",
-    "tailwindcss": "^4",
-    "typescript": "^5"
-  },
-  "packageManager": "pnpm@10.6.4"
+    "@babel/core": "^7.29.0",
+    "@biomejs/biome": "2.6.10",
+    "@rolldown/plugin-babel": "0.3.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@tanstack/redact": "0.3.1",
+    "@tanstack/router-plugin": "1.169.0",
+    "@types/bun": "^1.4.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "babel-plugin-react-compiler": "1.0.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.3.8",
+    "wrangler": "4.171.1"
+  }
 }

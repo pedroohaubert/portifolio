@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste · Editorial Dark ASCII Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  :root {
+    --canvas: #141414;
+    --canvas-ink: #8a8a8a;
+    --canvas-ink-strong: #ededed;
+    --canvas-panel: rgba(28, 28, 28, .92);
+    --canvas-line: rgba(255, 255, 255, .1);
+  }
+  :root {
+    --taste-ground: #171717;
+    --taste-ground-light: #fafafa;
+    --taste-ink: #d4d4d4;
+    --taste-ink-strong: #f5f5f5;
+    --taste-ink-soft: #a1a1a1;
+    --taste-line: #404040;
+    --taste-accent: #4c9be8;
+    --taste-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --taste-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+    --taste-radius: 2px;
+    --taste-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+</style>
+<script src="canvas.js"></script>
+</head>
+<body>
+<!--
+TASTE · EDITORIAL DARK ASCII PORTFOLIO
+Source:   https://unvalley.me/ (primary) + inline-mark prose from mattpalmer.io, kosta.fyi, andrewhunter.lol · captured 2026-12-07
+          source.png is the reference: not committed, remove it before sharing
+Feels:    quiet and atmospheric; matte charcoal single column beneath a full-bleed blue ASCII horizon, crisp inline icons in prose
+Rules:    - Matte ground #171717 with #d4d4d4 body ink and #a1a1a1 metadata; light mode #fafafa with #171717 ink; never pure #000 ground
+          - Inter at 400 and 500 only: monogram 20/28, prose 16/28, list titles and captions 14/24, zero letter-spacing
+          - Single centered reading column capped at 672px (~47% of desktop); 360px full-bleed ASCII band fades over 400px into ground
+          - Editorial rows pair left title, 1px dotted #404040 leader rule, and right meta; stack vertically below 560px
+          - Inline entity icons sit at 16px on the text baseline; entity links use weight 500 and a 1px bottom underline
+          - Hover shifts ink only in 150ms cubic-bezier(0.4, 0, 0.2, 1); entrance blur-lift uses 600ms cubic-bezier(0.22, 1, 0.36, 1)
+Swaps:    ui-monospace -> JetBrains Mono for crisp cross-platform ASCII cell alignment
+Avoid:    boxed card grids, weights above 500, drop shadows on dark ground, neon accents outside the ASCII atmosphere, heavy chrome
+-->
+
+<template id="source" data-name="Source · desktop capture, 1440×900" data-w="720">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    figure { margin: 0; padding: 16px; display: grid; gap: 10px; }
+    img { display: block; width: 100%; height: auto; border-radius: var(--taste-radius); outline: 1px solid rgba(255,255,255,.08); }
+    figcaption { font-size: 12px; line-height: 18px; color: var(--taste-ink-soft); display: flex; justify-content: space-between; }
+  </style>
+  <figure>
+    <img src="source.png" alt="Full desktop capture of primary reference site">
+    <figcaption><span>Primary URL capture · 1440×900 · dark scheme</span><span>reference only</span></figcaption>
+  </figure>
+</template>
+
+<template id="palette" data-name="Palette · matte charcoal, soft neutral ink, cobalt ASCII and paper light" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font: 13px/18px var(--taste-sans); }
+    .wrap { padding: 28px; }
+    .strip { display: flex; height: 112px; border-radius: 6px; overflow: hidden; outline: 1px solid rgba(255,255,255,.09); }
+    .keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 16px 14px; margin-top: 20px; }
+    .keys i { display: block; width: 14px; height: 14px; border-radius: 3px; margin-bottom: 8px; outline: 1px solid rgba(255,255,255,.16); }
+    .hex { color: var(--taste-ink-strong); font-family: var(--taste-mono); font-size: 12px; }
+    .role { color: var(--taste-ink-soft); font-size: 12px; margin-top: 2px; }
+  </style>
+  <div class="wrap">
+    <div class="strip">
+      <div style="flex:54;background:#171717"></div>
+      <div style="flex:16;background:#0d2642"></div>
+      <div style="flex:10;background:#16447a"></div>
+      <div style="flex:7;background:#d4d4d4"></div>
+      <div style="flex:5;background:#a1a1a1"></div>
+      <div style="flex:4;background:#404040"></div>
+      <div style="flex:2;background:#6ec4f8"></div>
+      <div style="flex:2;background:#fafafa"></div>
+    </div>
+    <div class="keys">
+      <div><i style="background:#171717"></i><div class="hex">#171717</div><div class="role">ground · page canvas, 54%</div></div>
+      <div><i style="background:#0d2642"></i><div class="hex">#0d2642</div><div class="role">atmosphere · deep ASCII, 16%</div></div>
+      <div><i style="background:#16447a"></i><div class="hex">#16447a</div><div class="role">atmosphere · mid ASCII, 10%</div></div>
+      <div><i style="background:#d4d4d4"></i><div class="hex">#d4d4d4</div><div class="role">ink · primary text, 7%</div></div>
+      <div><i style="background:#a1a1a1"></i><div class="hex">#a1a1a1</div><div class="role">ink-soft · metadata, 5%</div></div>
+      <div><i style="background:#404040"></i><div class="hex">#404040</div><div class="role">line · dotted leader, 4%</div></div>
+      <div><i style="background:#6ec4f8"></i><div class="hex">#6ec4f8</div><div class="role">gleam · bright glyphs, 2%</div></div>
+      <div><i style="background:#fafafa"></i><div class="hex">#fafafa</div><div class="role">light ground · paper mode, 2%</div></div>
+    </div>
+  </div>
+</template>
+
+<template id="fonts" data-name="Fonts · Inter for reading and JetBrains Mono for ASCII cells" data-w="580">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 26px; }
+    .spec { display: grid; grid-template-columns: auto 1fr; gap: 6px 24px; align-items: end; }
+    .aa { font-size: 88px; line-height: .84; letter-spacing: -0.03em; font-weight: 400; color: var(--taste-ink-strong); }
+    .aa-mono { font-family: var(--taste-mono); font-size: 74px; line-height: .9; font-weight: 600; color: var(--taste-accent); }
+    .set { font-size: 13px; line-height: 20px; color: var(--taste-ink-soft); word-break: break-all; }
+    .set-mono { font-family: var(--taste-mono); font-size: 12px; line-height: 20px; color: var(--taste-ink-soft); }
+    .weights { grid-column: 1 / -1; margin-top: 14px; border-top: 1px solid rgba(255,255,255,.08); }
+    .weights div { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 18px; color: var(--taste-ink); }
+    .weights span { font-size: 12px; font-weight: 400; color: var(--taste-ink-soft); }
+    .swap { font-size: 12px; color: var(--taste-ink-soft); }
+  </style>
+  <div class="wrap">
+    <div class="spec">
+      <div class="aa">Aa</div>
+      <div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789</div>
+      <div class="weights">
+        <div style="font-weight:500">Focused systems built to last <span>Inter 500 · inline links, emphasis</span></div>
+        <div style="font-weight:400">Focused systems built to last <span>Inter 400 · prose, titles, metadata</span></div>
+      </div>
+    </div>
+    <div class="spec">
+      <div class="aa-mono">.:#</div>
+      <div class="set-mono">.:;t%SX8#@ 0123456789 +-*/=()[]{}</div>
+      <div class="weights">
+        <div style="font-family:var(--taste-mono);font-weight:600;font-size:15px">.:;t%SX8#@ <span>JetBrains Mono 600 · ASCII canvas &amp; glyphs</span></div>
+      </div>
+    </div>
+    <div class="swap">Inter (open-licence) · ui-monospace swapped to JetBrains Mono for predictable grid metrics</div>
+  </div>
+</template>
+
+<template id="type-scale" data-name="Type scale · monogram to monospace cell" data-w="700">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .row { display: grid; grid-template-columns: 1fr 228px; align-items: baseline; gap: 20px; padding: 13px 28px; border-top: 1px solid rgba(255,255,255,.07); }
+    .row:first-child { border-top: 0; padding-top: 26px; }
+    .row:last-child { padding-bottom: 26px; }
+    .label { font-size: 12px; line-height: 16px; color: var(--taste-ink-soft); font-variant-numeric: tabular-nums; text-align: right; }
+  </style>
+  <div class="row"><span style="font: 400 20px/28px var(--taste-sans); color: var(--taste-ink-strong)">KDR</span><span class="label">monogram · 400 · 20/28 · 0</span></div>
+  <div class="row"><span style="font: 400 16px/20px var(--taste-sans); color: var(--taste-ink-strong)">Nadia Soares</span><span class="label">identity · 400 · 16/20 · 0</span></div>
+  <div class="row"><span style="font: 400 16px/28px var(--taste-sans)">Calm interfaces keep every decision legible under pressure.</span><span class="label">prose · 400 · 16/28 · 0</span></div>
+  <div class="row"><span style="font: 500 16px/28px var(--taste-sans); color: var(--taste-ink-strong); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #525252">Meridian Labs</span><span class="label">inline link · 500 · 16/28 · 0</span></div>
+  <div class="row"><span style="font: 400 14px/24px var(--taste-sans); color: var(--taste-ink-soft)">Selected Work</span><span class="label">section label · 400 · 14/24 · 0</span></div>
+  <div class="row"><span style="font: 400 14px/24px var(--taste-sans)">Signal Atlas</span><span class="label">row title · 400 · 14/24 · 0</span></div>
+  <div class="row"><span style="font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft)">Systems Architect</span><span class="label">subtitle · 400 · 14/20 · 0</span></div>
+  <div class="row"><span style="font: 600 9px/9px var(--taste-mono); color: #4c9be8">.:;t%SX8#@8XS%t;:.</span><span class="label">ascii grid · 600 · 9/9 · 0</span></div>
+</template>
+
+<template id="signature" data-name="Signature · cobalt ASCII horizon dissolving into matte charcoal" data-w="900" data-h="380">
+  <style>
+    :host { display: block; position: relative; height: 100%; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); overflow: hidden; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .fade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, transparent 42%, rgba(23,23,23,.72) 78%, #171717 100%); }
+    .horizon { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); width: min(672px, calc(100% - 48px)); display: flex; align-items: center; justify-content: space-between; }
+    .mark { font: 400 20px/28px var(--taste-sans); color: var(--taste-ink-strong); }
+    .tools { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--taste-ink-soft); }
+    .pause { font: 400 13px/20px var(--taste-sans); background: none; border: 1px solid rgba(255,255,255,.12); border-radius: var(--taste-radius); color: var(--taste-ink-soft); padding: 2px 8px; cursor: pointer; transition: color 150ms cubic-bezier(0.4,0,0.2,1), border-color 150ms cubic-bezier(0.4,0,0.2,1); }
+    .pause:hover { color: var(--taste-ink-strong); border-color: rgba(255,255,255,.28); }
+    .pause:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .pause { transition: none; } }
+  </style>
+  <canvas aria-label="Animated cobalt ASCII field dissolving into dark charcoal ground"></canvas>
+  <div class="fade"></div>
+  <div class="horizon">
+    <span class="mark">KDR</span>
+    <div class="tools">
+      <span>pt</span>
+      <span>system</span>
+      <button class="pause" type="button">Pause</button>
+    </div>
+  </div>
+</template>
+<script>
+  taste.setup('signature', (root) => {
+    const canvas = root.querySelector('canvas')
+    const btn = root.querySelector('.pause')
+    const ctx = canvas.getContext('2d')
+    const ramp = ' .,:;t%SX8#@'
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+    let paused = reduce
+    if (reduce) btn.textContent = 'Play'
+    let raf = 0, t = 0, w = 0, h = 0
+
+    const resize = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 2)
+      w = canvas.clientWidth
+      h = canvas.clientHeight
+      canvas.width = Math.max(1, Math.round(w * dpr))
+      canvas.height = Math.max(1, Math.round(h * dpr))
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      draw(t)
+    }
+
+    const draw = (time) => {
+      ctx.fillStyle = '#171717'
+      ctx.fillRect(0, 0, w, h)
+      const cw = 8, ch = 10
+      const cols = Math.ceil(w / cw)
+      const rows = Math.ceil(h / ch)
+      ctx.font = '600 9px "JetBrains Mono", ui-monospace, monospace'
+      ctx.textBaseline = 'top'
+
+      for (let r = 0; r < rows; r++) {
+        const ny = r / Math.max(1, rows)
+        const fade = Math.max(0, 1 - Math.pow(ny, 1.45))
+        if (fade < 0.03) continue
+        for (let c = 0; c < cols; c++) {
+          const nx = c / Math.max(1, cols)
+          const h1 = Math.sin(c * 127.1 + r * 311.7) * 43758.5453
+          const rnd = h1 - Math.floor(h1)
+          const cloud = 0.5 + 0.5 * Math.sin(nx * 5.2 + time * 0.45 + Math.sin(ny * 3.8 - time * 0.25))
+          const depth = 0.5 + 0.5 * Math.cos(nx * 9.4 - ny * 4.5 + time * 0.3)
+          const twinkle = rnd > 0.992 && ny < 0.72
+          const val = Math.min(1, Math.max(0, (0.34 + 0.32 * cloud + 0.22 * depth) * fade))
+          const idx = Math.min(ramp.length - 1, Math.max(1, Math.floor(val * (ramp.length - 1))))
+          if (twinkle) {
+            const pulse = 0.55 + 0.45 * Math.sin(time * 2.4 + rnd * 40)
+            ctx.fillStyle = `rgba(218, 238, 255, ${(pulse * fade).toFixed(2)})`
+            ctx.fillText(rnd > 0.996 ? '+' : '*', c * cw, r * ch)
+          } else {
+            const b = Math.round(92 + 78 * val)
+            const g = Math.round(42 + 48 * val)
+            const rr = Math.round(14 + 18 * val)
+            ctx.fillStyle = `rgba(${rr}, ${g}, ${b}, ${(0.78 * fade).toFixed(2)})`
+            ctx.fillText(ramp[idx], c * cw, r * ch)
+          }
+        }
+      }
+    }
+
+    const loop = () => {
+      if (!paused) {
+        t += 0.03
+        draw(t)
+        raf = requestAnimationFrame(loop)
+      }
+    }
+
+    const ro = new ResizeObserver(resize)
+    ro.observe(canvas)
+    resize()
+    if (!paused) raf = requestAnimationFrame(loop)
+
+    btn.addEventListener('click', () => {
+      paused = !paused
+      btn.textContent = paused ? 'Play' : 'Pause'
+      if (!paused) raf = requestAnimationFrame(loop)
+      else cancelAnimationFrame(raf)
+    })
+
+    return () => {
+      cancelAnimationFrame(raf)
+      ro.disconnect()
+    }
+  })
+</script>
+
+<template id="nav-controls" data-name="Controls · top bar links and theme switch states" data-w="580">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 22px; }
+    .grid { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 14px 26px; align-items: center; }
+    .head { font-size: 11px; color: var(--taste-ink-soft); }
+    .nav-btn { font: 400 14px/20px var(--taste-sans); color: var(--taste-ink-soft); background: none; border: 0; padding: 4px 6px; border-radius: var(--taste-radius); cursor: pointer; transition: color 150ms cubic-bezier(0.4,0,0.2,1), transform 150ms cubic-bezier(0.4,0,0.2,1); display: inline-flex; align-items: center; gap: 4px; }
+    .nav-btn:hover, .nav-btn.is-hover { color: var(--taste-ink-strong); }
+    .nav-btn:active, .nav-btn.is-press { transform: scale(0.97); color: var(--taste-ink-strong); }
+    .nav-btn:focus-visible, .nav-btn.is-focus { outline: 2px solid var(--taste-accent); outline-offset: 2px; color: var(--taste-ink-strong); }
+    .light-band { background: var(--taste-ground-light); color: #171717; border-radius: 4px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+    .light-band .mark { font: 400 18px/24px var(--taste-sans); color: #171717; }
+    .light-band .nav-btn { color: #666666; }
+    .light-band .nav-btn:hover { color: #171717; }
+    @media (prefers-reduced-motion: reduce) { .nav-btn { transition: none; } }
+  </style>
+  <div class="wrap">
+    <div class="grid">
+      <span class="head">rest</span><span class="head">hover</span><span class="head">press</span><span class="head">focus</span>
+      <button class="nav-btn" type="button">system &#9662;</button>
+      <button class="nav-btn is-hover" type="button">system &#9662;</button>
+      <button class="nav-btn is-press" type="button">system &#9662;</button>
+      <button class="nav-btn is-focus" type="button">system &#9662;</button>
+      <button class="nav-btn" type="button">pt / en</button>
+      <button class="nav-btn is-hover" type="button">pt / en</button>
+      <button class="nav-btn is-press" type="button">pt / en</button>
+      <button class="nav-btn is-focus" type="button">pt / en</button>
+    </div>
+    <div class="light-band">
+      <span class="mark">KDR</span>
+      <div style="display:flex;gap:12px">
+        <button class="nav-btn" type="button">pt</button>
+        <button class="nav-btn" type="button">light &#9662;</button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<template id="inline-prose" data-name="Prose · bio paragraph with inline entity marks and links" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 18px; }
+    p { margin: 0; font: 400 16px/1.75 var(--taste-sans); color: var(--taste-ink); text-wrap: pretty; }
+    .chip { display: inline-flex; align-items: center; gap: 5px; vertical-align: -2px; }
+    .ico { width: 15px; height: 15px; flex: 0 0 auto; display: inline-block; }
+    a.entity { display: inline-flex; align-items: center; gap: 5px; vertical-align: -2px; font-weight: 500; color: var(--taste-ink-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: #525252; border-radius: var(--taste-radius); transition: color 150ms cubic-bezier(0.4,0,0.2,1), text-decoration-color 150ms cubic-bezier(0.4,0,0.2,1); }
+    a.entity:hover { color: #ffffff; text-decoration-color: var(--taste-ink-strong); }
+    a.entity:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+    a.plain { font-weight: 500; color: var(--taste-ink-strong); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: #525252; transition: color 150ms cubic-bezier(0.4,0,0.2,1), text-decoration-color 150ms cubic-bezier(0.4,0,0.2,1); }
+    a.plain:hover { color: #ffffff; text-decoration-color: var(--taste-ink-strong); }
+    a.plain:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { a.entity, a.plain { transition: none; } }
+  </style>
+  <div class="wrap">
+    <p>
+      I design retrieval pipelines with
+      <span class="chip"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3" fill="#3178c6"/><path d="M5 6.5h6M8 6.5v5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg><span>TypeScript</span></span>
+      and
+      <span class="chip"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="#f59e0b"/><circle cx="8" cy="8" r="2.5" fill="#171717"/></svg><span>Python</span></span>
+      at
+      <a class="entity" href="#harbor"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2.5" fill="#e5e5e5"/><path d="M5 11V5l6 6V5" stroke="#171717" stroke-width="1.5" fill="none"/></svg><span>Harbor</span></a>.
+      Previously maintained search models for
+      <a class="entity" href="#quartz"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1.5 14.5,8 8,14.5 1.5,8" fill="#4c9be8"/></svg><span>Quartz</span></a>.
+    </p>
+    <p>Reach out on <a class="plain" href="#code">Code</a>, <a class="plain" href="#notes">Journal</a>, or <a class="plain" href="#mail">Email</a>.</p>
+  </div>
+</template>
+
+<template id="leader-rows" data-name="List · dotted-leader editorial index rows" data-w="640">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .wrap { padding: 28px; display: grid; gap: 10px; }
+    h3 { margin: 0 0 6px; font: 400 14px/24px var(--taste-sans); color: var(--taste-ink-soft); }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+    a { display: flex; align-items: baseline; gap: 12px; padding: 4px 0; text-decoration: none; font: 400 14px/24px var(--taste-sans); border-radius: var(--taste-radius); }
+    .title { color: var(--taste-ink); transition: color 150ms cubic-bezier(0.4,0,0.2,1); }
+    .dots { flex: 1; border-bottom: 1px dotted var(--taste-line); transform: translateY(-4px); transition: border-color 150ms cubic-bezier(0.4,0,0.2,1); min-width: 24px; }
+    .meta { color: var(--taste-ink-soft); transition: color 150ms cubic-bezier(0.4,0,0.2,1); white-space: nowrap; }
+    a:hover .title, a.is-hover .title { color: var(--taste-ink-strong); }
+    a:hover .dots, a.is-hover .dots { border-color: #737373; }
+    a:hover .meta, a.is-hover .meta { color: var(--taste-ink); }
+    a:focus-visible, a.is-focus { outline: 2px solid var(--taste-accent); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { .title, .dots, .meta { transition: none; } }
+  </style>
+  <div class="wrap">
+    <h3>Index</h3>
+    <ul>
+      <li><a href="#a"><span class="title">Tidal Diagnostics</span><span class="dots" aria-hidden="true"></span><span class="meta">Calibrated clinical risk CLI</span></a></li>
+      <li><a class="is-hover" href="#b"><span class="title">Lantern Eval</span><span class="dots" aria-hidden="true"></span><span class="meta">Prompt regression harness</span></a></li>
+      <li><a href="#c"><span class="title">Field Notes</span><span class="dots" aria-hidden="true"></span><span class="meta">Architecture and latency logs</span></a></li>
+      <li><a class="is-focus" href="#d"><span class="title">Curriculum</span><span class="dots" aria-hidden="true"></span><span class="meta">Timeline for engineering teams</span></a></li>
+    </ul>
+  </div>
+</template>
+
+<template id="motion" data-name="Motion · blur-lift entrance stagger" data-w="520" data-h="220">
+  <style>
+    :host { display: block; position: relative; height: 100%; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .stack { padding: 34px 28px; display: grid; gap: 14px; }
+    .item { opacity: 0; filter: blur(4px); transform: translateY(6px); transition: opacity 600ms var(--taste-ease), filter 600ms var(--taste-ease), transform 600ms var(--taste-ease); font: 400 14px/22px var(--taste-sans); color: var(--taste-ink); display: flex; justify-content: space-between; }
+    .item span:last-child { color: var(--taste-ink-soft); }
+    .on .item { opacity: 1; filter: blur(0px); transform: translateY(0); }
+    .item:nth-child(2) { transition-delay: 60ms; }
+    .item:nth-child(3) { transition-delay: 120ms; }
+    .pause { position: absolute; right: 16px; bottom: 14px; font: 400 12px/18px var(--taste-sans); background: none; border: 1px solid rgba(255,255,255,.12); border-radius: var(--taste-radius); color: var(--taste-ink-soft); padding: 2px 8px; cursor: pointer; }
+    .pause:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .item { transition: none; opacity: 1; filter: none; transform: none; } }
+  </style>
+  <div class="stack">
+    <div class="item"><span>Header &amp; identity</span><span>0ms</span></div>
+    <div class="item"><span>Bio prose &amp; inline marks</span><span>60ms</span></div>
+    <div class="item"><span>Dotted-leader sections</span><span>120ms</span></div>
+  </div>
+  <button class="pause" type="button">Pause</button>
+</template>
+<script>
+  taste.setup('motion', (root) => {
+    const stack = root.querySelector('.stack')
+    const btn = root.querySelector('.pause')
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      stack.classList.add('on')
+      btn.hidden = true
+      return
+    }
+    let on = false, paused = false
+    const tick = () => { if (paused) return; on = !on; stack.classList.toggle('on', on) }
+    tick()
+    const id = setInterval(tick, 1900)
+    btn.addEventListener('click', () => { paused = !paused; btn.textContent = paused ? 'Play' : 'Pause' })
+    return () => clearInterval(id)
+  })
+</script>
+
+<template id="application" data-name="Application · quiet case-study colophon card" data-w="560">
+  <style>
+    :host { display: block; background: var(--taste-ground); color: var(--taste-ink); font-family: var(--taste-sans); }
+    .sheet { padding: 28px; display: grid; gap: 18px; }
+    .top { display: flex; justify-content: space-between; align-items: baseline; }
+    .name { font: 500 16px/24px var(--taste-sans); color: var(--taste-ink-strong); }
+    .year { font: 400 13px/20px var(--taste-mono); color: var(--taste-ink-soft); }
+    .desc { margin: 0; font: 400 15px/1.7 var(--taste-sans); color: var(--taste-ink); }
+    dl { margin: 0; display: grid; gap: 6px; }
+    .pair { display: flex; align-items: baseline; gap: 10px; font: 400 14px/22px var(--taste-sans); }
+    dt { color: var(--taste-ink-soft); }
+    .rule { flex: 1; border-bottom: 1px dotted var(--taste-line); transform: translateY(-4px); }
+    dd { margin: 0; color: var(--taste-ink); font-variant-numeric: tabular-nums; }
+    .actions { display: flex; gap: 16px; padding-top: 6px; }
+    .act { font: 500 14px/22px var(--taste-sans); color: var(--taste-ink-strong); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #525252; transition: color 150ms cubic-bezier(0.4,0,0.2,1), text-decoration-color 150ms cubic-bezier(0.4,0,0.2,1); border-radius: var(--taste-radius); }
+    .act:hover { color: #ffffff; text-decoration-color: var(--taste-ink-strong); }
+    .act:focus-visible { outline: 2px solid var(--taste-accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { .act { transition: none; } }
+  </style>
+  <div class="sheet">
+    <div class="top">
+      <span class="name">Triage Pipeline · N1 Support</span>
+      <span class="year">2026</span>
+    </div>
+    <p class="desc">High-availability routing layer with deterministic validation gates, semantic retrieval, and full trace observability.</p>
+    <dl>
+      <div class="pair"><dt>Volume</dt><span class="rule" aria-hidden="true"></span><dd>15,000+ messages / month</dd></div>
+      <div class="pair"><dt>Runtime</dt><span class="rule" aria-hidden="true"></span><dd>Python · TypeScript · Azure</dd></div>
+      <div class="pair"><dt>Verification</dt><span class="rule" aria-hidden="true"></span><dd>Human-in-the-loop gates</dd></div>
+    </dl>
+    <div class="actions">
+      <a class="act" href="#arch">Read architecture notes</a>
+      <a class="act" href="#repo">Inspect source</a>
+    </div>
+  </div>
+</template>
+</body>
+</html>

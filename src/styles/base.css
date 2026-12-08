@@ -1,0 +1,250 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-strong: var(--ink-strong);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-line-hover: var(--line-hover);
+  --color-underline: var(--underline);
+  --color-accent: var(--accent);
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, monospace;
+  --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  color-scheme: dark light;
+
+  --ground-dark: #171717;
+  --ground-light: #fafafa;
+  --surface-dark: #1f1f1f;
+  --surface-light: #f2f2f0;
+  --ink-dark: #d4d4d4;
+  --ink-light: #262626;
+  --ink-strong-dark: #f5f5f5;
+  --ink-strong-light: #111111;
+  --ink-soft-dark: #a1a1a1;
+  --ink-soft-light: #666666;
+  --line-dark: #404040;
+  --line-light: #d4d4d4;
+  --line-hover-dark: #737373;
+  --line-hover-light: #8a8a8a;
+  --underline-dark: #525252;
+  --underline-light: #bdbdbd;
+  --accent-dark: #4c9be8;
+  --accent-light: #1565c0;
+  --scrollbar-thumb-dark: #525252;
+  --scrollbar-thumb-light: #a3a3a3;
+
+  --ground: var(--ground-dark);
+  --surface: var(--surface-dark);
+  --ink: var(--ink-dark);
+  --ink-strong: var(--ink-strong-dark);
+  --ink-soft: var(--ink-soft-dark);
+  --line: var(--line-dark);
+  --line-hover: var(--line-hover-dark);
+  --underline: var(--underline-dark);
+  --accent: var(--accent-dark);
+  --scrollbar-thumb: var(--scrollbar-thumb-dark);
+
+  --hero-canvas-height: 500px;
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--ground);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --ground: var(--ground-light);
+    --surface: var(--surface-light);
+    --ink: var(--ink-light);
+    --ink-strong: var(--ink-strong-light);
+    --ink-soft: var(--ink-soft-light);
+    --line: var(--line-light);
+    --line-hover: var(--line-hover-light);
+    --underline: var(--underline-light);
+    --accent: var(--accent-light);
+    --scrollbar-thumb: var(--scrollbar-thumb-light);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: var(--ground-dark);
+  --surface: var(--surface-dark);
+  --ink: var(--ink-dark);
+  --ink-strong: var(--ink-strong-dark);
+  --ink-soft: var(--ink-soft-dark);
+  --line: var(--line-dark);
+  --line-hover: var(--line-hover-dark);
+  --underline: var(--underline-dark);
+  --accent: var(--accent-dark);
+  --scrollbar-thumb: var(--scrollbar-thumb-dark);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ground: var(--ground-light);
+  --surface: var(--surface-light);
+  --ink: var(--ink-light);
+  --ink-strong: var(--ink-strong-light);
+  --ink-soft: var(--ink-soft-light);
+  --line: var(--line-light);
+  --line-hover: var(--line-hover-light);
+  --underline: var(--underline-light);
+  --accent: var(--accent-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--ground);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --hero-canvas-height: 380px;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    background-color: var(--ground);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.75;
+    font-size-adjust: from-font;
+    overflow-wrap: break-word;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #ffffff;
+  }
+
+  :where(a:any-link, button, select, summary):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 6px 12px;
+  background: var(--ground);
+  color: var(--ink-strong);
+  border: 1px solid var(--line-hover);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.whale-dissolve {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 56%,
+    color-mix(in oklab, var(--ground) 45%, transparent) 76%,
+    color-mix(in oklab, var(--ground) 86%, transparent) 90%,
+    var(--ground) 100%
+  );
+}
+
+@keyframes staggerIn {
+  0% {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px);
+  }
+}
+
+.stagger-item {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: staggerIn 600ms var(--ease-enter) both;
+  }
+}
+
+.stagger-1 {
+  animation-delay: 0ms;
+}
+.stagger-2 {
+  animation-delay: 55ms;
+}
+.stagger-3 {
+  animation-delay: 110ms;
+}
+.stagger-4 {
+  animation-delay: 165ms;
+}
+.stagger-5 {
+  animation-delay: 220ms;
+}
+
+@media (forced-colors: active) {
+  :root {
+    --ground: Canvas;
+    --surface: Canvas;
+    --ink: CanvasText;
+    --ink-strong: CanvasText;
+    --ink-soft: GrayText;
+    --line: CanvasText;
+    --line-hover: Highlight;
+    --underline: LinkText;
+    --accent: Highlight;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none;
+  }
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+}
