@@ -181,9 +181,10 @@
 .whale-dissolve {
   background-image: linear-gradient(
     to bottom,
-    transparent 56%,
-    color-mix(in oklab, var(--ground) 45%, transparent) 76%,
-    color-mix(in oklab, var(--ground) 86%, transparent) 90%,
+    transparent 48%,
+    color-mix(in oklab, var(--ground) 24%, transparent) 66%,
+    color-mix(in oklab, var(--ground) 64%, transparent) 82%,
+    color-mix(in oklab, var(--ground) 92%, transparent) 93%,
     var(--ground) 100%
   );
 }
@@ -221,6 +222,125 @@
 }
 .stagger-5 {
   animation-delay: 220ms;
+}
+
+/* Floating theme picker popover */
+.theme-menu-popover {
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .theme-menu-popover {
+  background-color: var(--surface);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-menu-popover {
+    background-color: var(--surface);
+  }
+}
+
+:root[data-theme="light"] .theme-menu-popover {
+  background-color: #ffffff;
+  box-shadow:
+    0 12px 28px -8px rgb(0 0 0 / 0.14),
+    0 0 0 1px rgb(0 0 0 / 0.05);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .theme-menu-popover {
+    background-color: #ffffff;
+    box-shadow:
+      0 12px 28px -8px rgb(0 0 0 / 0.14),
+      0 0 0 1px rgb(0 0 0 / 0.05);
+  }
+}
+
+@supports (position-area: block-end) {
+  .theme-menu-popover {
+    position-area: block-end span-inline-start;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    inset: auto;
+    margin-block-start: 8px;
+  }
+}
+
+@supports not (position-area: block-end) {
+  .theme-menu-popover {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+  }
+}
+
+.theme-menu-item::before {
+  content: "";
+  flex: none;
+  inline-size: 14px;
+  block-size: 14px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--line-hover);
+  box-sizing: border-box;
+  transition:
+    border-color 140ms var(--ease-ui),
+    box-shadow 140ms var(--ease-ui),
+    background-color 140ms var(--ease-ui);
+}
+
+.theme-menu-item[aria-checked="true"]::before {
+  border-color: var(--ink-strong);
+  background-color: var(--ink-strong);
+  box-shadow: inset 0 0 0 2.5px var(--ground);
+}
+
+:root[data-theme="dark"] .theme-menu-item[aria-checked="true"]::before {
+  box-shadow: inset 0 0 0 2.5px var(--surface);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-menu-item[aria-checked="true"]::before {
+    box-shadow: inset 0 0 0 2.5px var(--surface);
+  }
+}
+
+:root[data-theme="light"] .theme-menu-item[aria-checked="true"]::before {
+  box-shadow: inset 0 0 0 2.5px #ffffff;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .theme-menu-item[aria-checked="true"]::before {
+    box-shadow: inset 0 0 0 2.5px #ffffff;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-menu-popover {
+    opacity: 0;
+    transition: opacity, translate, display, overlay;
+    transition-duration: 140ms;
+    transition-behavior: allow-discrete;
+
+    @supports selector(:popover-open) {
+      translate: 0 -4px;
+    }
+  }
+
+  .theme-menu-popover:popover-open {
+    opacity: 1;
+    transition-duration: 100ms;
+
+    @supports selector(:popover-open) {
+      translate: 0 0;
+    }
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
 }
 
 @media (forced-colors: active) {

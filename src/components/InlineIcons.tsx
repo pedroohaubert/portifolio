@@ -28,6 +28,30 @@ const RASTER_ICONS: Partial<Record<IconKey, { src: string; badgeClass: string }>
     src: "/icons/langchain.webp",
     badgeClass: "rounded-[3px]",
   },
+  rex: {
+    src: "/icons/rex.webp",
+    badgeClass: "rounded-[3px]",
+  },
+  gui: {
+    src: "/icons/gui.webp",
+    badgeClass: "rounded-[3px]",
+  },
+  antigravity: {
+    src: "/icons/antigravity.svg",
+    badgeClass: "",
+  },
+  aside: {
+    src: "/icons/aside.webp",
+    badgeClass: "rounded-[3px]",
+  },
+  maestri: {
+    src: "/icons/maestri.webp",
+    badgeClass: "rounded-[3px]",
+  },
+  antinote: {
+    src: "/icons/antinote.webp",
+    badgeClass: "rounded-[3px]",
+  },
 };
 
 function renderVectorPaths(name: IconKey, gradId: string) {
@@ -44,11 +68,9 @@ function renderVectorPaths(name: IconKey, gradId: string) {
       );
 
     case "outlier":
-      // Official Outlier SVG mark from outlier.ai
+      // Official Outlier SVG mark from outlier.ai (use style stopColor for Redact compatibility)
       return (
         <g transform="scale(0.5)">
-          <rect width="32" height="32" fill="#000000" rx="16" />
-          <circle cx="16" cy="16" r="7.5" fill="none" stroke={`url(#${gradId})`} strokeWidth="5" />
           <defs>
             <linearGradient
               id={gradId}
@@ -58,11 +80,13 @@ function renderVectorPaths(name: IconKey, gradId: string) {
               y2="25"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stopColor="#F7C7C8" />
-              <stop offset=".508" stopColor="#C7CEDA" />
-              <stop offset="1" stopColor="#63DDFF" />
+              <stop offset="0" style={{ stopColor: "#F7C7C8" }} />
+              <stop offset="0.508" style={{ stopColor: "#C7CEDA" }} />
+              <stop offset="1" style={{ stopColor: "#63DDFF" }} />
             </linearGradient>
           </defs>
+          <rect width="32" height="32" fill="#000000" rx="16" />
+          <circle cx="16" cy="16" r="7.5" fill="none" stroke={`url(#${gradId})`} strokeWidth="5" />
         </g>
       );
 
@@ -250,6 +274,45 @@ function renderVectorPaths(name: IconKey, gradId: string) {
         />
       );
 
+    case "sql":
+      return (
+        <>
+          <ellipse cx="8" cy="4" rx="5" ry="2" fill="none" stroke="#38BDF8" strokeWidth="1.3" />
+          <path
+            d="M3 4v8c0 1.1 2.24 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.24 2 5 2s5-.9 5-2"
+            fill="none"
+            stroke="#38BDF8"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+          />
+        </>
+      );
+
+    case "vercel":
+      return <path d="M8 2.4 14.2 13.2H1.8L8 2.4Z" fill="currentColor" />;
+
+    case "claude":
+      // Official Anthropic Claude terracotta starburst mark
+      return (
+        <g stroke="#D97757" strokeWidth="1.5" strokeLinecap="round">
+          <path d="M8 2.1v11.8M2.1 8h11.8M3.8 3.8l8.4 8.4M12.2 3.8l-8.4 8.4" />
+          <path
+            d="M5.7 2.6l4.6 10.8M10.3 2.6L5.7 13.4M2.6 5.7l10.8 4.6M13.4 5.7L2.6 10.3"
+            strokeWidth="1.15"
+          />
+        </g>
+      );
+
+    case "pi":
+      // Official pi.dev geometric mark
+      return (
+        <g transform="translate(2 2) scale(0.0214)" fill="currentColor">
+          <path d="M420 280H280V140H0V0H420V280Z" />
+          <path d="M560 560H420V280H560V560Z" />
+          <path d="M140 560H0V140H140V280H280V420H140V560Z" />
+        </g>
+      );
+
     default:
       return null;
   }
@@ -260,7 +323,8 @@ function renderVectorPaths(name: IconKey, gradId: string) {
  * editorial text baseline. Decorative companions to visible labels -> aria-hidden / alt="".
  */
 export function InlineIcon({ name, size = 15, className = "" }: InlineIconProps) {
-  const gradId = useId();
+  const rawId = useId();
+  const gradId = `icon-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const raster = RASTER_ICONS[name];
 
   if (raster) {

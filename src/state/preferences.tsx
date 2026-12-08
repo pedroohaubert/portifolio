@@ -1,17 +1,21 @@
 import { createContext, type ReactNode, useContext, useEffect, useState } from "react";
+import { flushActiveScramble } from "../lib/textScramble";
 
 export type Locale = "en" | "pt";
 export type ThemeChoice = "system" | "dark" | "light";
 export type ResolvedTheme = "dark" | "light";
+export type ActiveView = "home" | "stack";
 
 interface PreferencesContextValue {
   locale: Locale;
   setLocale: (next: Locale) => void;
   toggleLocale: () => void;
   theme: ThemeChoice;
+  systemTheme: ResolvedTheme;
   resolvedTheme: ResolvedTheme;
   setTheme: (next: ThemeChoice) => void;
-  cycleTheme: () => void;
+  activeView: ActiveView;
+  setActiveView: (next: ActiveView) => void;
 }
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
@@ -45,6 +49,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>(readInitialLocale);
   const [theme, setThemeState] = useState<ThemeChoice>(readInitialTheme);
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(getSystemTheme);
+  const [activeView, setActiveView] = useState<ActiveView>("home");
 
   const resolvedTheme: ResolvedTheme = theme === "system" ? systemTheme : theme;
 
@@ -79,11 +84,15 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const setLocale = (next: Locale) => setLocaleState(next);
-  const toggleLocale = () => setLocaleState((prev) => (prev === "en" ? "pt" : "en"));
+  const setLocale = (next: Locale) => {
+    flushActiveScramble();
+    setLocaleState(next);
+  };
+  const toggleLocale = () => {
+    flushActiveScramble();
+    setLocaleState((prev) => (prev === "en" ? "pt" : "en"));
+  };
   const setTheme = (next: ThemeChoice) => setThemeState(next);
-  const cycleTheme = () =>
-    setThemeState((prev) => (prev === "system" ? "dark" : prev === "dark" ? "light" : "system"));
 
   return (
     <PreferencesContext.Provider
@@ -92,9 +101,11 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
         setLocale,
         toggleLocale,
         theme,
+        systemTheme,
         resolvedTheme,
         setTheme,
-        cycleTheme,
+        activeView,
+        setActiveView,
       }}
     >
       {children}

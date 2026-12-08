@@ -1,11 +1,23 @@
 import { createRootRoute, Link, Outlet } from "@tanstack/react-router";
+import { useLayoutEffect, useRef } from "react";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { WhaleHorizon } from "../components/WhaleHorizon";
+import { scrambleContainerText } from "../lib/textScramble";
 import { PreferencesProvider, usePreferences } from "../state/preferences";
 
 function RootShell() {
   const { locale } = usePreferences();
+  const mainRef = useRef<HTMLElement | null>(null);
+  const prevLocaleRef = useRef(locale);
+
+  useLayoutEffect(() => {
+    if (prevLocaleRef.current === locale) return;
+    prevLocaleRef.current = locale;
+    const main = mainRef.current;
+    if (!main) return;
+    return scrambleContainerText(main);
+  }, [locale]);
 
   return (
     <div className="relative min-h-dvh bg-ground text-ink">
@@ -15,12 +27,14 @@ function RootShell() {
 
       <WhaleHorizon />
 
-      <div className="relative z-10 mx-auto max-w-[672px] px-6 pt-[272px] sm:pt-[366px]">
-        <SiteHeader />
-        <main>
-          <Outlet />
-        </main>
-        <SiteFooter />
+      <div className="pointer-events-none relative z-10 mx-auto max-w-[672px] px-6 pt-[272px] sm:pt-[clamp(160px,calc(100dvh-640px),340px)]">
+        <div className="pointer-events-auto">
+          <SiteHeader />
+          <main ref={mainRef}>
+            <Outlet />
+          </main>
+          <SiteFooter />
+        </div>
       </div>
     </div>
   );

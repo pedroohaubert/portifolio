@@ -1,26 +1,16 @@
-import { Link, useRouterState } from "@tanstack/react-router";
 import { PROFILE, t } from "../data/portfolio";
 import { usePreferences } from "../state/preferences";
+import { ThemePicker } from "./ThemePicker";
 
 const controlBtnClass =
   "inline-flex min-h-6 cursor-pointer items-center justify-center gap-1 rounded-[2px] border-0 bg-transparent px-1 py-0 text-[0.875rem] leading-[1.25] font-normal text-ink-soft transition-[color,transform] duration-150 ease-[var(--ease-ui)] hover:text-ink-strong active:scale-[0.97]";
 
 export function SiteHeader() {
-  const { locale, toggleLocale, theme, cycleTheme } = usePreferences();
-  const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const isHome = pathname === "/";
-
-  const themeLabel =
-    locale === "pt"
-      ? theme === "system"
-        ? "sistema"
-        : theme === "dark"
-          ? "escuro"
-          : "claro"
-      : theme;
+  const { locale, toggleLocale, activeView, setActiveView } = usePreferences();
+  const isHome = activeView === "home";
 
   const identity = (
-    <div className="flex items-start gap-3.5">
+    <div className="flex items-start gap-3.5 text-left">
       <picture className="block h-11 w-11 shrink-0 overflow-hidden rounded-full ring-1 ring-white/15">
         <source srcSet="/avatar.webp" type="image/webp" />
         <img
@@ -57,13 +47,14 @@ export function SiteHeader() {
       {isHome ? (
         identity
       ) : (
-        <Link
-          to="/"
-          className="no-underline transition-opacity duration-150 ease-[var(--ease-ui)] hover:opacity-85"
+        <button
+          type="button"
+          onClick={() => setActiveView("home")}
+          className="cursor-pointer border-0 bg-transparent p-0 text-left transition-opacity duration-150 ease-[var(--ease-ui)] hover:opacity-85"
           aria-label={locale === "pt" ? "Pedro Haubert, voltar ao início" : "Pedro Haubert, home"}
         >
           {identity}
-        </Link>
+        </button>
       )}
 
       <nav
@@ -78,22 +69,10 @@ export function SiteHeader() {
             locale === "pt" ? "Mudar idioma para inglês" : "Switch language to Portuguese"
           }
         >
-          {locale === "en" ? "pt" : "en"}
+          {locale}
         </button>
 
-        <button
-          type="button"
-          onClick={cycleTheme}
-          className={controlBtnClass}
-          aria-label={
-            locale === "pt"
-              ? `Alternar tema (atual: ${themeLabel})`
-              : `Switch color theme (current: ${themeLabel})`
-          }
-        >
-          <span>{themeLabel}</span>
-          <span aria-hidden="true">▾</span>
-        </button>
+        <ThemePicker triggerClassName={controlBtnClass} />
       </nav>
     </header>
   );

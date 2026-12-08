@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import type { IconKey } from "../data/portfolio";
 import { InlineIcon } from "./InlineIcons";
 
@@ -25,20 +24,24 @@ export function EntityLink({
   icon,
   label,
   href,
-  to,
+  onClick,
 }: {
   icon: IconKey;
   label: string;
   href?: string;
-  to?: "/resume" | "/stack";
+  onClick?: () => void;
 }) {
-  if (to) {
+  if (onClick) {
     return (
       <span className="whitespace-nowrap">
         <InlineIcon name={icon} className="mr-[4px] align-[-0.17em]" />
-        <Link to={to} className={entityLinkClass}>
+        <button
+          type="button"
+          onClick={onClick}
+          className={`cursor-pointer border-0 bg-transparent p-0 ${entityLinkClass}`}
+        >
           {label}
-        </Link>
+        </button>
       </span>
     );
   }
