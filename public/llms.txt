@@ -1,0 +1,79 @@
+# Pedro Haubert
+
+> Software Engineer & GenAI Specialist based in Porto Alegre, Brazil. Currently at 4TRIX IT (primarily at Cyrela), building production AI agents, internal software, and Azure cloud services with TypeScript and Python, while studying Biomedical Informatics at UFCSPA.
+
+## About
+
+I've been curious about technology ever since I was a kid. I started coding at 15, and today I work as a software engineer.
+
+I'm pretty detail-oriented and like making software that actually feels good to use, even if it means spending an extra hour or two tweaking the design and animations, experimenting, and moving things around.
+
+Currently, I work at [4TRIX IT](https://4trixit.com.br/) as a Consultant Software Engineer & GenAI Specialist, primarily at [Cyrela](https://www.cyrela.com.br/), one of the biggest real estate companies in Brazil, developing agents and internal software to optimize workflows for different business areas.
+
+Daily, I build with TypeScript and Python, working with cloud services like Azure at work and Cloudflare for personal projects.
+
+I live in Porto Alegre and study Biomedical Informatics at [UFCSPA](https://ufcspa.edu.br/). I've leaned into it to step out of corporate software a bit and into the challenge of using software to take care of people.
+
+## Experience
+
+### Mid-level AI/GenAI Consultant — 4TRIX IT (Remote, Feb 2026 – Present)
+
+- Modernized RPA-fed network spreadsheets into a production system (100+ daily users), cutting recalculation from 30 min to under 10s; mapped user journeys with POs, handled design, architecture, and formula extraction, and shipped team separation, RBAC, default templates, and a guided onboarding tour.
+- Built an in-app ticketing system integrated via MCP where AI agents execute tasks autonomously directly with users and POs; created project-specific agent skills for release preparation, Git Flow, and design standards.
+- Cut deployment pipelines from 20 min to 5 min and built AI automations monitoring CI/CD; build Azure cloud-based microservices and REST APIs with distributed systems, application security, and debugging.
+- Maintain a high-availability production N1 support AI agent system (15,000+ messages/month) with monitoring, observability, troubleshooting, and human-validation gates.
+- Build agentic systems and AI-assisted development tools using prompt design, context engineering, semantic retrieval (RAG), and evaluations in Python, TypeScript, SQL, and C# (primary client: Cyrela).
+
+### Junior AI/GenAI Consultant — 4TRIX IT (Remote, Nov 2025 – Feb 2026)
+
+- Built the web scraper and initial agentic architecture for an N1 customer-support AI system.
+- Developed and integrated LLM applications using Python, LangChain, Azure AI Foundry, and Copilot Studio.
+
+### AI Trainer (Freelance) — Outlier (Remote, Dec 2024 – Jan 2026)
+
+- Authored RLHF code-generation data in Java, Python, and JavaScript for instruction following and library use.
+
+### Software Development Intern — W2ABRASIL (Taquara, RS, Jan 2025 – Mar 2025)
+
+- Built an LLM support chatbot grounded in SnapControl ERP documentation that guides non-technical users with images, videos, and role- or company-specific profiles.
+- Maintained and shipped ERP features with Node.js, C#, Oracle (PL/SQL, APEX), XML, and jQuery.
+
+## Education
+
+- **Universidade Federal de Ciências da Saúde de Porto Alegre (UFCSPA)** — B.Sc. in Biomedical Informatics (2nd semester), Porto Alegre, RS (Mar 2026 – Dec 2030, expected)
+- **Universidade do Vale do Rio dos Sinos (UNISINOS)** — B.Sc. in Computer Science (not completed, Feb 2025 – Jul 2026)
+- **Escola Técnica Estadual Monteiro Lobato (CIMOL)** — Technical Diploma in IT, integrated with high school (Feb 2022 – Dec 2024)
+
+## Projects & Writing
+
+- [Hospital Mortality Prediction](https://github.com/pedroohaubert/hospital-mortality-prediction): ERAMIA-RS 2026 clinical risk model (spline logistic regression + CatBoost) reaching AUC 0.737 (95% CI 0.725–0.750) and calibrated Brier 0.204 across 6,332 patients in 5×5 cross-validation, built with Python, scikit-learn, CatBoost, pandas, Typer CLI, and pytest.
+- [Agent Skills](https://github.com/pedroohaubert/skills): Personal collection of skills used with AI coding agents.
+- [Software em estado líquido](https://linkedin.com/in/pedro-haubert-3a971a293/recent-activity/articles/): Article on LinkedIn about generative interfaces, MCP, and natural-language software interaction.
+
+## Stack & Tools
+
+- **Languages:** TypeScript (go-to for most projects), Python (backends & ML where JS tooling falls short), JavaScript, SQL, C# (solid with Azure), Java (algorithms & challenges).
+- **AI Engineering:** LLMs, MCP, LangChain, RAG, evals, harness engineering, workflow automation, AI SDK.
+- **Machine Learning:** PyTorch, scikit-learn, CatBoost, pandas, web scraping, pytest.
+- **Web & APIs:** Node.js, FastAPI, REST, microservices, React, Next.js, Tailwind, XML/JSON, e-invoicing.
+- **Data & Cloud:** Azure (daily driver at work), Cloudflare (where most personal projects live), Vercel (Next.js, AI SDK workflows, agent sandboxes), PostgreSQL & Supabase (default database for personal projects), Oracle (daily VPS + past Oracle DB work), Docker, CI/CD, Git.
+- **Daily Tools:** Rex, Use Gui, Antigravity CLI, Claude Code, Pi, Aside, Maestri, Antinote.
+
+## Courses & Certificates
+
+- CC50 — Harvard's Computer Science course in Brazil, Fundação Estudar (70h)
+- Data Structures and Algorithms + LeetCode — Augusto Galego
+- curso.dev — Programming course by Filipe Deschamps (Git, testing, CI/CD, Docker)
+
+## Languages
+
+- Portuguese (native)
+- English (fluent)
+
+## Links & Contact
+
+- [Resume (PDF)](/pedro-haubert-resume.pdf): Full one-page CV
+- [GitHub](https://github.com/pedroohaubert): `@pedroohaubert`
+- [LinkedIn](https://linkedin.com/in/pedro-haubert-3a971a293)
+- [Instagram](https://www.instagram.com/pedrohaubrt/)
+- Email: pedrohaubert1@gmail.com
